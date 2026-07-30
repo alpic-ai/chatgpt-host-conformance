@@ -21,6 +21,27 @@ A real Chrome window opens — **it is not headless by design** (headless Chromi
 
 The adapter prompts the agent to render the app, then the suite drives itself. You get a per-test breakdown on stdout, a results file in `out/`, and a **non-zero exit on any FAIL or TIMEOUT** so this can gate CI.
 
+## Serve the suite yourself
+
+Step 2 above uses a hosted server so you can start immediately. To run your own instead — to test an unreleased suite, or to keep everything local — the server ships in the same package:
+
+```bash
+npm run server          # http://localhost:3000/mcp
+npm run server:stdio    # or stdio, for a desktop host's config
+PORT=4000 npm run server
+```
+
+Nothing to build: the `ui://` TestSuite is bundled inside the package.
+
+⚠️ **ChatGPT can't reach `localhost`.** It's a hosted product, so the server URL you register has to be publicly resolvable — expose your local one first:
+
+```bash
+npm run server &
+npx cloudflared tunnel --url http://localhost:3000    # or: ngrok http 3000
+```
+
+then register the tunnel's `https://…/mcp` URL in **Settings → Apps & Connectors**. (Desktop hosts like Cursor and Goose reach `localhost` directly, so they need no tunnel.)
+
 ## What's in here
 
 | File | What |

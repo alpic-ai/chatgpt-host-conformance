@@ -9,6 +9,8 @@
     "node": ">=22"
   },
   "scripts": {
+    "server": "mcp-apps-conformance",
+    "server:stdio": "mcp-apps-conformance --stdio",
     "conformance": "tsx src/run.ts",
     "typecheck": "tsc --noEmit"
   },
