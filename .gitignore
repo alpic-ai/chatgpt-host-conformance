@@ -1,0 +1,5 @@
+node_modules/
+out/
+
+# Persistent Chrome profile — holds a real ChatGPT login. Never commit.
+.profile/

@@ -1,0 +1,24 @@
+{
+  "name": "chatgpt-host-conformance",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Runs the MCP Apps conformance suite against ChatGPT — a worked example of a single host adapter on top of mcp-apps-conformance.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "conformance": "tsx src/run.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "mcp-apps-conformance": "^0.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.19",
+    "playwright": "^1.49.0",
+    "tsx": "^4.22.4",
+    "typescript": "^6.0.3"
+  }
+}
