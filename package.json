@@ -15,7 +15,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "mcp-apps-conformance": "^0.1.0"
+    "mcp-apps-conformance": "^0.1.1"
   },
   "devDependencies": {
     "@types/node": "^22.19.19",
